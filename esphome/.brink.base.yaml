@@ -427,7 +427,6 @@ text_sensor:
       }
       return mode_str;
 
-  text_sensor:
   - id: brink_flow_direction_status
     name: "Flow Direction Status"
     platform: template
