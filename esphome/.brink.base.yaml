@@ -427,39 +427,54 @@ text_sensor:
       }
       return mode_str;
 
-  - platform: template
-    id: brink_flow_direction_status
+  text_sensor:
+  - id: brink_flow_direction_status
     name: "Flow Direction Status"
+    platform: template
     icon: mdi:swap-horizontal-bold
+    entity_category: diagnostic
+    update_interval: 60s
     lambda: |-
-      float inlet = id(brink_current_inlet_volume).state;     // 4032
-      float outlet = id(brink_current_outlet_volume).state;   // 4042
-      float t_in = id(brink_temp_to_inside).state;            // 4036
-      float t_out = id(brink_temp_to_outside).state;          // 4046
-      float p_in = id(brink_supply_pressure).state;           // 4023
-      float p_out = id(brink_exhaust_pressure).state;         // 4024
+      float inlet  = id(brink_current_inlet_volume).state;
+      float outlet = id(brink_current_outlet_volume).state;
+      float t_in   = id(brink_temp_to_inside).state;
+      float t_out  = id(brink_temp_to_outside).state;
+      float p_in   = id(brink_supply_pressure).state;
+      float p_out  = id(brink_exhaust_pressure).state;
+
+      // Controle op ongeldige meetwaarden
+      if (isnan(inlet) || isnan(outlet) ||
+          isnan(t_in)  || isnan(t_out)  ||
+          isnan(p_in)  || isnan(p_out))
+      {
+        return std::string("❓ Sensor onbekend");
+      }
 
       int score = 0;
 
-      // Check 1: flows reversed?
-      if (inlet < outlet) score++;
+      // Temperatuurindicatie (belangrijkste criterium)
+      if (t_in < t_out)
+        score += 2;
 
-      // Check 2: temperatuur inconsistent?
-      if (t_in < t_out) score++;
+      // Grote afwijking tussen toevoer en afvoer
+      if ((outlet - inlet) > 30)
+        score++;
 
-      // Check 3: druk inconsistent?
-      if (p_in > p_out) score++;
+      // Drukken lijken omgewisseld
+      if ((p_in - p_out) > 50)
+        score++;
 
-      // Check 4: extreme afwijking?
-      if (inlet < 20 && outlet > 50) score++;
+      // Zeer sterke indicatie
+      if (inlet < 20 && outlet > 50)
+        score += 2;
 
-      if (score >= 3) {
-        return std::string("❌ Omgewisseld – wizard vereist");
-      } else if (score == 1 || score == 2) {
-        return std::string("⚠️ Mogelijk omgewisseld");
-      } else {
-        return std::string("OK");
-      }
+      if (score >= 4)
+        return std::string("❌ Flow mogelijk omgewisseld");
+
+      if (score >= 2)
+        return std::string("⚠️ Verdacht");
+
+      return std::string("✅ OK");
 
 
 select:
