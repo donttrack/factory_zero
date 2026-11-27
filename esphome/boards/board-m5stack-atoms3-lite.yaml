@@ -25,7 +25,7 @@ uart:
 modbus:
   id: modbus1
   uart_id: mod_bus
-  send_wait_time: 200ms
+  send_wait_time: 400ms
   #flow_control_pin: GPIO7  
 
 # i2c for extra sensor
