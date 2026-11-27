@@ -9,7 +9,7 @@ light:
     pin: 35
     num_leds: 1
     chipset: ws2812
-    rgb_order: grb
+    channel_colors: GRB
     restore_mode: RESTORE_DEFAULT_OFF
     effects:
       - pulse:
