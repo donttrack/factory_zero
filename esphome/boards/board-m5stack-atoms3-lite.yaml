@@ -36,9 +36,11 @@ i2c:
 
 # Enable⁄Disable logging
 logger:
+  level: DEBUG 
   logs:
-    modbus_controller.sensor: INFO
-    modbus_controller.output: INFO
+    modbus: DEBUG
+    modbus_controller.sensor: DEBUG
+    modbus_controller.output: DEBUG
     modbus.number: INFO
     esp32.preferences: INFO
     sensor: INFO
