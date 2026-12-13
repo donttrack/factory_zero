@@ -6,8 +6,8 @@ modbus_controller:
     address: 3
     modbus_id: modbus1
     setup_priority: -10
-    update_interval: 33s
-    command_throttle: 500ms
+    update_interval: 11s
+    command_throttle: 200ms
     offline_skip_updates: 3
 
 sensor:
