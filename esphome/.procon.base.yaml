@@ -11,8 +11,8 @@ esphome:
 #update for esphome 2024.6.0
 # OTA:
 ota:
-  platform: esphome
-#  password: !secret ota_password
+  - platform: esphome
+    # password: !secret ota_password
 
 ### modbus ###
 #modbus:
