@@ -656,11 +656,6 @@ sensor:
     value_type: U_WORD
 
 text_sensor:  
-  # Expose ESPHome version as sensor.
-  - platform: version
-    name: "${name} ${esp_home_version}"
-    hide_timestamp: true
-
     ## Fault Code (decimal) (FC4: 8, MA: 30009)
   - platform: modbus_controller
     modbus_controller_id: Ecodan
