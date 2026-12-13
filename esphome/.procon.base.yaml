@@ -21,7 +21,7 @@ modbus_controller:
     modbus_id: modbus1
     setup_priority: -10
     update_interval: 30s
-    command_throttle: 200ms
+    command_throttle: 380ms
     offline_skip_updates: 3
 
 binary_sensor:
