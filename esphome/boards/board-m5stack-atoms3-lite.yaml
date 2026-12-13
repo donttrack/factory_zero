@@ -20,6 +20,8 @@ uart:
   stop_bits: 1
   tx_pin: GPIO6
   rx_pin: GPIO5
+  rx_full_threshold: 1
+  rx_timeout: 2
 
 ### modbus ###
 modbus:
