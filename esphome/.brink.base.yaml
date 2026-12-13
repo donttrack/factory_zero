@@ -6,7 +6,7 @@ modbus_controller:
     address: 13
     modbus_id: modbus1
     setup_priority: -10
-    update_interval: 30s         # verhoogd van 10s — minder bus-belasting
+    update_interval: 38s         # verhoogd van 10s — minder bus-belasting
     offline_skip_updates: 3      # sla updates over als device niet reageert
 
 # Sync time
@@ -31,7 +31,7 @@ script:
 
 sensor:
   - id: brink_temp_to_inside
-    name: ${brink_temp_to_inside}
+    name: Brink ${brink_temp_to_inside}
     platform: modbus_controller
     modbus_controller_id: brink
     address: 4036
@@ -45,7 +45,7 @@ sensor:
       - multiply: 0.1
 
   - id: brink_humidity_to_inside
-    name: ${brink_humidity_to_inside}
+    name: Brink ${brink_humidity_to_inside}
     icon: "mdi:water-percent"
     platform: modbus_controller
     modbus_controller_id: brink
@@ -58,7 +58,7 @@ sensor:
     state_class: measurement
 
   - id: brink_dewpoint_to_inside
-    name: ${brink_dewpoint_to_inside}
+    name: Brink ${brink_dewpoint_to_inside}
     platform: template
     lambda: |-
         return (243.5*(log(id(brink_humidity_to_inside).state/100)+((17.67*id(brink_temp_to_inside).state)/
@@ -72,7 +72,7 @@ sensor:
     icon: 'mdi:thermometer-water'
 
   - id: brink_temp_to_outside
-    name: ${brink_temp_to_outside}
+    name: Brink ${brink_temp_to_outside}
     platform: modbus_controller
     modbus_controller_id: brink
     address: 4046
@@ -86,7 +86,7 @@ sensor:
       - multiply: 0.1
 
   - id: brink_humidity_to_outside
-    name: ${brink_humidity_to_outside}
+    name: Brink ${brink_humidity_to_outside}
     platform: modbus_controller
     modbus_controller_id: brink
     icon: mdi:water-percent
@@ -99,7 +99,7 @@ sensor:
     state_class: measurement
 
   - id: brink_temp_from_outside  # NTC1
-    name: ${brink_temp_from_outside}
+    name: Brink ${brink_temp_from_outside}
     platform: modbus_controller
     modbus_controller_id: brink
     address: 4081
@@ -113,7 +113,7 @@ sensor:
       - multiply: 0.1
 
   - id: brink_supply_pressure
-    name: ${brink_supply_pressure}
+    name: Brink ${brink_supply_pressure}
     platform: modbus_controller
     modbus_controller_id: brink
     icon: mdi:gauge
@@ -127,7 +127,7 @@ sensor:
     # multiply: 1.0 verwijderd — heeft geen effect
 
   - id: brink_exhaust_pressure
-    name: ${brink_exhaust_pressure}
+    name: Brink ${brink_exhaust_pressure}
     platform: modbus_controller
     modbus_controller_id: brink
     icon: mdi:gauge
@@ -141,7 +141,7 @@ sensor:
     # multiply: 1.0 verwijderd — heeft geen effect
 
   - id: brink_setpoint_inlet_volume
-    name: ${brink_setpoint_inlet_volume}
+    name: Brink ${brink_setpoint_inlet_volume}
     platform: modbus_controller
     modbus_controller_id: brink
     icon: mdi:fan
@@ -154,7 +154,7 @@ sensor:
     # multiply: 1.0 verwijderd — heeft geen effect
 
   - id: brink_current_inlet_volume
-    name: ${brink_current_inlet_volume}
+    name: Brink ${brink_current_inlet_volume}
     platform: modbus_controller
     modbus_controller_id: brink
     icon: mdi:fan
@@ -167,7 +167,7 @@ sensor:
     # multiply: 1.0 verwijderd — heeft geen effect
 
   - id: brink_rpm_supply_fan
-    name: ${brink_speed_supply_fan}
+    name: Brink ${brink_speed_supply_fan}
     platform: modbus_controller
     modbus_controller_id: brink
     register_type: read
@@ -178,7 +178,7 @@ sensor:
     state_class: measurement  # toegevoegd
 
   - id: brink_rpm_supply_fan_exhaust_fan
-    name: ${brink_speed_exhaust_fan}
+    name: Brink ${brink_speed_exhaust_fan}
     platform: modbus_controller
     modbus_controller_id: brink
     register_type: read
@@ -189,7 +189,7 @@ sensor:
     state_class: measurement  # toegevoegd
 
   - id: brink_setpoint_outlet_volume
-    name: ${brink_setpoint_outlet_volume}
+    name: Brink ${brink_setpoint_outlet_volume}
     platform: modbus_controller
     modbus_controller_id: brink
     icon: mdi:fan
@@ -202,7 +202,7 @@ sensor:
     # multiply: 1.0 verwijderd — heeft geen effect
 
   - id: brink_current_outlet_volume
-    name: ${brink_current_outlet_volume}
+    name: Brink ${brink_current_outlet_volume}
     platform: modbus_controller
     modbus_controller_id: brink
     icon: mdi:fan
@@ -215,7 +215,7 @@ sensor:
     # multiply: 1.0 verwijderd — heeft geen effect
 
   - id: brink_frost_heater_power
-    name: ${brink_frost_heater_power}
+    name: Brink ${brink_frost_heater_power}
     platform: modbus_controller
     modbus_controller_id: brink
     icon: mdi:penguin
@@ -228,7 +228,7 @@ sensor:
     # multiply: 1.0 verwijderd — heeft geen effect
 
   - id: brink_frost_fan_reduction
-    name: ${brink_frost_fan_reduction}
+    name: Brink ${brink_frost_fan_reduction}
     platform: modbus_controller
     modbus_controller_id: brink
     icon: mdi:penguin
@@ -241,7 +241,7 @@ sensor:
     # multiply: 1.0 verwijderd — heeft geen effect
 
   - id: brink_current_filter_hours
-    name: ${brink_current_filter_hours}
+    name: Brink ${brink_current_filter_hours}
     platform: modbus_controller
     modbus_controller_id: brink
     icon: mdi:clock-start
@@ -252,7 +252,7 @@ sensor:
     accuracy_decimals: 0
 
   - id: brink_current_filter_days
-    name: ${brink_current_filter_days}
+    name: Brink ${brink_current_filter_days}
     platform: modbus_controller
     modbus_controller_id: brink
     icon: mdi:clock-start
@@ -271,13 +271,13 @@ sensor:
               return id(brink_filter_change_days).state - id(brink_current_filter_days).state;
 
   - id: brink_exchange_filter_in
-    name: ${brink_exchange_filter_in}
+    name: Brink ${brink_exchange_filter_in}
     platform: template
     unit_of_measurement: ${days}
     accuracy_decimals: 0
 
   - id: brink_filter_m3_h
-    name: ${brink_filter_m3_h}
+    name: Brink ${brink_filter_m3_h}
     platform: modbus_controller
     modbus_controller_id: brink
     icon: mdi:clock-start
@@ -289,7 +289,7 @@ sensor:
     state_class: total_increasing  # was: total — teller stijgt alleen maar, geen last_reset nodig
 
   - id: brink_device_type
-    name: ${brink_device_type}
+    name: Brink ${brink_device_type}
     platform: modbus_controller
     modbus_controller_id: brink
     icon: mdi:penguin
@@ -313,7 +313,7 @@ sensor:
 
 text_sensor:
   - id: brink_status
-    name: ${brink_status}
+    name: Brink ${brink_status}
     platform: modbus_controller
     modbus_controller_id: brink
     register_type: read
@@ -345,7 +345,7 @@ text_sensor:
       return mode_str;
 
   - id: brink_bypass_status
-    name: ${brink_bypass_status}
+    name: Brink ${brink_bypass_status}
     platform: modbus_controller
     modbus_controller_id: brink
     register_type: read
@@ -367,7 +367,7 @@ text_sensor:
       return mode_str;
 
   - id: brink_frost_status
-    name: ${brink_frost_status}
+    name: Brink ${brink_frost_status}
     platform: modbus_controller
     modbus_controller_id: brink
     register_type: read
@@ -401,7 +401,7 @@ text_sensor:
       return mode_str;
 
   - id: brink_filter_status
-    name: ${brink_filter_status}
+    name: Brink ${brink_filter_status}
     platform: modbus_controller
     modbus_controller_id: brink
     register_type: read
@@ -420,7 +420,7 @@ text_sensor:
       return mode_str;
 
   - id: brink_flow_direction_status
-    name: "Flow Direction Status"
+    name: Brink "Flow Direction Status"
     platform: template
     icon: mdi:swap-horizontal-bold
     entity_category: diagnostic
@@ -470,7 +470,7 @@ text_sensor:
 
 select:
   - id: brink_modbus_control_mode
-    name: Modbus Control Mode
+    name: Brink Modbus Control Mode
     platform: modbus_controller
     modbus_controller_id: brink
     address: 8000
@@ -482,7 +482,7 @@ select:
       "Modbus Flow": 2
 
   - id: brink_bypass_mode
-    name: Bypass Mode
+    name: Brink Bypass Mode
     platform: modbus_controller
     modbus_controller_id: brink
     address: 6100
@@ -527,7 +527,7 @@ select:
 
 switch:
   - id: brink_bypass_boost
-    name: Bypass Boost
+    name: Brink Bypass Boost
     platform: modbus_controller
     modbus_controller_id: brink
     register_type: holding
@@ -537,7 +537,7 @@ switch:
     icon: mdi:toggle-switch
 
   - id: brink_reset_filter
-    name: Reset Filter
+    name: Brink Reset Filter
     platform: modbus_controller
     modbus_controller_id: brink
     register_type: holding
@@ -547,7 +547,7 @@ switch:
     disabled_by_default: true
 
   - id: brink_standby_switch
-    name: ${brink_standby_switch}
+    name: Brink ${brink_standby_switch}
     platform: template
     optimistic: true
     on_turn_on:
@@ -569,7 +569,7 @@ switch:
 
 button:
   - id: brink_reset_filter_button
-    name: Filter reset
+    name: Brink Filter reset
     platform: template
     on_press:
       then:
@@ -587,7 +587,7 @@ button:
 number:
   # If the bypass boost function is activated, the bypass opens and the fan will run at this preset setting.
   - id: brink_bypass_boost_switch_position
-    name: ${brink_bypass_boost_switch_position}
+    name: Brink ${brink_bypass_boost_switch_position}
     platform: modbus_controller
     modbus_controller_id: brink
     address: 6105
@@ -598,7 +598,7 @@ number:
     icon: mdi:fan
 
   - id: brink_modbus_flow_step
-    name: ${brink_modbus_flow_step}
+    name: Brink ${brink_modbus_flow_step}
     platform: modbus_controller
     modbus_controller_id: brink
     register_type: holding
@@ -610,7 +610,7 @@ number:
     icon: mdi:fan
 
   - id: brink_imbalance_intake
-    name: ${brink_imbalance_intake}
+    name: Brink ${brink_imbalance_intake}
     platform: modbus_controller
     modbus_controller_id: brink
     address: 6035
@@ -634,7 +634,7 @@ number:
 ##    minus de ingestelde temperatuur bij de hysterese
 
   - id: brink_bypass_from_dwelling  ## van binnen naar buiten uitblaas, default 24 °C
-    name: ${brink_bypass_from_dwelling}
+    name: Brink ${brink_bypass_from_dwelling}
     platform: modbus_controller
     modbus_controller_id: brink
     address: 6101
@@ -649,7 +649,7 @@ number:
     icon: mdi:home-export-outline
 
   - id: brink_bypass_from_outside  ## van buiten naar binnen aanzuig, default 10 °C
-    name: ${brink_bypass_from_outside}
+    name: Brink ${brink_bypass_from_outside}
     platform: modbus_controller
     modbus_controller_id: brink
     address: 6102
@@ -664,7 +664,7 @@ number:
     icon: mdi:home-import-outline
 
   - id: brink_bypass_hysteresis  ## default 2 °C
-    name: ${brink_bypass_hysteresis}
+    name: Brink ${brink_bypass_hysteresis}
     platform: modbus_controller
     modbus_controller_id: brink
     address: 6103
@@ -680,7 +680,7 @@ number:
 
 ### Vorstbeveiliging
   - id: brink_frost_control_temperature  ## default 0 °C
-    name: ${brink_frost_control_temperature}
+    name: Brink ${brink_frost_control_temperature}
     platform: modbus_controller
     modbus_controller_id: brink
     address: 6110
@@ -695,7 +695,7 @@ number:
     icon: mdi:home-export-outline
 
   - id: brink_frost_minimum_inlet_temperature  ## default 10 °C
-    name: ${brink_frost_minimum_inlet_temperature}
+    name: Brink ${brink_frost_minimum_inlet_temperature}
     platform: modbus_controller
     modbus_controller_id: brink
     address: 6111
@@ -710,7 +710,7 @@ number:
     icon: mdi:home-export-outline
 
   - id: brink_imbalance_exhaust  ## default 0
-    name: ${brink_imbalance_exhaust}
+    name: Brink ${brink_imbalance_exhaust}
     platform: modbus_controller
     modbus_controller_id: brink
     address: 6036
@@ -723,7 +723,7 @@ number:
     icon: mdi:home-export-outline
 
   - id: brink_filter_change_days
-    name: ${brink_filter_change_days}
+    name: Brink ${brink_filter_change_days}
     platform: modbus_controller
     modbus_controller_id: brink
     register_type: holding
