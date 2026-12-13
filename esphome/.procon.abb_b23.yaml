@@ -59,7 +59,7 @@ sensor:
     accuracy_decimals: 2
     state_class: total_increasing
     skip_updates: 3
-    force_new_range: true
+    reuse_previous_range: false
     filters:
       - multiply: 0.01
       - clamp:
