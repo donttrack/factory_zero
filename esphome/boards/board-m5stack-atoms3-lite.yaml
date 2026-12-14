@@ -42,6 +42,7 @@ logger:
   level: DEBUG 
   logs:
     modbus: DEBUG
+    modbus_controller: DEBUG
     modbus_controller.sensor: DEBUG
     modbus_controller.output: DEBUG
     modbus.number: INFO
