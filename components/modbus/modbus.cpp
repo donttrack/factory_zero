@@ -34,29 +34,33 @@ void Modbus::setup() {
     this->flow_control_pin_->setup();
   }
 
-  // 3.5 characters on the wire (Standard modbus frame delay). RTU specifies 11 bits per character but
-  // 8N1 is 10, so the UART's framing sets the length.
-  this->frame_delay_us_ =
-      std::max(MODBUS_MIN_FRAME_DELAY_US, this->parent_->wire_time_us(MODBUS_FRAME_DELAY_HALF_CHARS) / 2 + 1);
+    // TEST PATCH: Modbus frame delay 50ms
+  // Original Modbus RTU timing calculation disabled for testing.
+  this->frame_delay_us_ = 50000;
 
   // When rx_full_threshold is configured (non-zero), the UART has a hardware FIFO with a
   // meaningful threshold (e.g., ESP32 native UART), so we can calculate a precise delay.
   // Otherwise (e.g., USB UART), use 50ms to handle data arriving in chunks.
   static constexpr uint32_t DEFAULT_LONG_RX_BUFFER_DELAY_US = 50 * US_PER_MS;
-  size_t rx_threshold = this->parent_->get_rx_full_threshold();
-  this->long_rx_buffer_delay_us_ = rx_threshold != uart::UARTComponent::RX_FULL_THRESHOLD_UNSET
-                                       ? this->parent_->wire_time_us(rx_threshold) + 1
-                                       : DEFAULT_LONG_RX_BUFFER_DELAY_US;
 
-  // The idle-timeout interrupt fires rx_timeout characters after the last byte, so that much silence
-  // has already passed by the time we read it: backdate so the gap measures silence on the wire.
-  this->rx_detect_latency_us_ = this->parent_->wire_time_us(this->parent_->get_rx_timeout());
+  size_t rx_threshold = this->parent_->get_rx_full_threshold();
+
+  this->long_rx_buffer_delay_us_ =
+      rx_threshold != uart::UARTComponent::RX_FULL_THRESHOLD_UNSET
+          ? this->parent_->wire_time_us(rx_threshold) + 1
+          : DEFAULT_LONG_RX_BUFFER_DELAY_US;
+
+  // The idle-timeout interrupt fires rx_timeout characters after the last byte,
+  // so that much silence has already passed by the time we read it.
+  this->rx_detect_latency_us_ =
+      this->parent_->wire_time_us(this->parent_->get_rx_timeout());
 }
 
 void Modbus::loop() {
   this->receive_bytes_();
   this->parse_modbus_frames();
 }
+
 
 void ModbusClientHub::loop() {
   // Drain anything owed since the last loop (e.g. an external clear) before the watchdog runs, so it
