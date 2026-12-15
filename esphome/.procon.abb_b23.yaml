@@ -24,7 +24,6 @@ sensor:
     unit_of_measurement: "kWh"
     accuracy_decimals: 2
     state_class: total_increasing
-    skip_updates: 3
     filters:
       - multiply: 0.01
 
@@ -58,7 +57,6 @@ sensor:
     unit_of_measurement: "kWh"
     accuracy_decimals: 2
     state_class: total_increasing
-    skip_updates: 3
     reuse_previous_range: false
     filters:
       - multiply: 0.01
@@ -76,7 +74,6 @@ sensor:
     unit_of_measurement: "kWh"
     accuracy_decimals: 2
     state_class: total_increasing
-    skip_updates: 3
     filters:
       - multiply: 0.01
       - clamp:
@@ -93,7 +90,6 @@ sensor:
     unit_of_measurement: "kWh"
     accuracy_decimals: 2
     state_class: total_increasing
-    skip_updates: 3
     filters:
       - multiply: 0.01
       - clamp:

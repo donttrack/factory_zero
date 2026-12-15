@@ -1,6 +1,12 @@
 ############################################
 #  STATUS LED – ATOM S3 LITE (GPIO 35)
 ############################################
+binary_sensor:
+  - id: !extend g41button
+    on_press:
+      then:
+        - switch.toggle: ecodan_led_switch
+
 light:
   - platform: esp32_rmt_led_strip
     id: led

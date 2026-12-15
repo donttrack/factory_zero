@@ -77,10 +77,6 @@ binary_sensor:
     internal: true
     filters:
       - delayed_off: 10ms
-    # Toggle the switch when the pushbutton is pressed
-    on_press:
-      then:
-        - switch.toggle: ecodan_led_switch
 
 ###  ESP restart button
 button:
