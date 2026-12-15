@@ -1,5 +1,5 @@
 ###  Settings Brink Flair (no need to change normally)
-###  menu 14-Communication: TypeBus=Modbus, Slave Address=20, Baudrate=19200, Parity=Even
+###  menu 14-Communication: TypeBus=Modbus, Slave Address=13, Baudrate=19200, Parity=Even
 modbus_controller:
   - id: brink
     ## Brink Modbus slaveaddress 13
