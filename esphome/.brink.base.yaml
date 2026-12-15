@@ -22,12 +22,11 @@ script:
 ###  On reboot or powerloss of the esp, set the command to Modbus Step instead of Device LCD which is the default.
   - id: on_boot
     then:
-      - lambda: |-
-          esphome::modbus_controller::ModbusController *controller = id(brink);
-          auto set_value_cmd = esphome::modbus_controller::ModbusCommandItem::create_write_single_command(
-            controller, 8000, 1);
-          // delay() verwijderd — queue_command is asynchroon en blokkeert de event loop niet
-          controller->queue_command(set_value_cmd);
+      - modbus_client.write_single_register:
+          modbus_id: modbus1
+          address: 13
+          start_address: 8000
+          value: 1
 
 sensor:
   - id: brink_temp_to_inside
@@ -513,20 +512,18 @@ switch:
     optimistic: true
     on_turn_on:
       then:
-        - lambda: |-
-            esphome::modbus_controller::ModbusController *controller = id(brink);
-            auto set_value_cmd = esphome::modbus_controller::ModbusCommandItem::create_write_single_command(
-              controller, 8003, 1);
-            // delay() verwijderd — queue_command is asynchroon
-            controller->queue_command(set_value_cmd);
+        - modbus_client.write_single_register:
+            modbus_id: modbus1
+            address: 13
+            start_address: 8003
+            value: 1
     on_turn_off:
       then:
-        - lambda: |-
-            esphome::modbus_controller::ModbusController *controller = id(brink);
-            auto set_value_cmd = esphome::modbus_controller::ModbusCommandItem::create_write_single_command(
-              controller, 8003, 2);
-            // delay() verwijderd — queue_command is asynchroon
-            controller->queue_command(set_value_cmd);
+        - modbus_client.write_single_register:
+            modbus_id: modbus1
+            address: 13
+            start_address: 8003
+            value: 2
 
 button:
   - id: brink_reset_filter_button
