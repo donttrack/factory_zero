@@ -239,17 +239,6 @@ sensor:
     state_class: measurement
     # multiply: 1.0 verwijderd — heeft geen effect
 
-  - id: brink_current_filter_hours
-    name: Brink ${brink_current_filter_hours}
-    platform: modbus_controller
-    modbus_controller_id: brink
-    icon: mdi:clock-start
-    address: 4115
-    unit_of_measurement: ${hours}
-    register_type: read
-    value_type: U_WORD
-    accuracy_decimals: 0
-
   - id: brink_current_filter_days
     name: Brink ${brink_current_filter_days}
     platform: modbus_controller
@@ -489,39 +478,13 @@ select:
       ${auto}: 0
       ${closed}: 1
       ${open}: 2
-    on_value:
-      then:
-        - lambda: |-
-            int volume = id(brink_current_inlet_volume).state;
-            if (volume > 200) {
-              ESP_LOGI("bypass", "Switching blocked: inlet volume > 200 m3/h (value: %d m3/h)", volume);
-              return;
-            }
-
-            std::string current_mode_str = id(brink_bypass_mode).current_option();
-            std::string requested_mode_str = x;
-
-            int current_mode = 0;
-            if (current_mode_str == "${auto}")        { current_mode = 0; }
-            else if (current_mode_str == "${closed}") { current_mode = 1; }
-            else if (current_mode_str == "${open}")   { current_mode = 2; }
-
-            int requested_mode = 0;
-            if (requested_mode_str == "${auto}")        { requested_mode = 0; }
-            else if (requested_mode_str == "${closed}") { requested_mode = 1; }
-            else if (requested_mode_str == "${open}")   { requested_mode = 2; }
-
-            if (current_mode == requested_mode) {
-              ESP_LOGI("bypass", "Bypass mode already set, no switching needed.");
-              return;
-            }
-
-            ESP_LOGI("bypass", "Switching bypass mode to: %d", requested_mode);
-            esphome::modbus_controller::ModbusController *controller = id(brink);
-            auto set_value_cmd = esphome::modbus_controller::ModbusCommandItem::create_write_single_command(
-              controller, 6100, requested_mode);
-            // delay() verwijderd — queue_command is asynchroon
-            controller->queue_command(set_value_cmd);  // BUG FIX: ontbrak in origineel
+    write_lambda: |-
+      const float inlet_volume = id(brink_current_inlet_volume).state;
+      if (isnan(inlet_volume) || inlet_volume > 200.0f) {
+        ESP_LOGI("bypass", "Switching blocked: inlet volume is unavailable or above 200 m3/h");
+        return {};
+      }
+      return value;
 
 switch:
   - id: brink_bypass_boost

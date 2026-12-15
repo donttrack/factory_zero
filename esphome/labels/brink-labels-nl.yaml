@@ -24,7 +24,6 @@ substitutions:
   brink_current_outlet_volume: Huidig uitlaat luchtvolume
   brink_frost_heater_power: Bevriezing heaterpower
   brink_frost_fan_reduction: Bevriezing fan reductie
-  brink_current_filter_hours: Filter uren
   brink_current_filter_days: Filter dagen
   brink_exchange_filter_in: Filter wissel in
   brink_filter_m3_h: Filter m3⁄h
@@ -60,7 +59,6 @@ substitutions:
   open: Open
   closed: Dicht
   error: Storing
-  hours: Uur
   days: dagen
   not_dirty: Niet vervuild
   dirty: Vervuild
