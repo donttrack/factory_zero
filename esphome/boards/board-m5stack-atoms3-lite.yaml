@@ -1,8 +1,3 @@
-substitutions:
-  restart_button: "Restart device"
-  led_brightness: "LED Brightness"
-  led_switch: "LED Aan/Uit"
-
 ###
 ## M5Stack atom S3 lite board, in combination with this base from m5stack:
 ## https://shop.m5stack.com/products/atomic-rs485-base
